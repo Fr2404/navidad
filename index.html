@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Hoy es Navidad?</title>
+    <style>
+        /* Desactivar selección de texto para que puedan hacer clic rápido sin sombrear */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #f0f0f0;
+            user-select: none;
+            overflow: hidden; /* Evita barras de scroll por los popups locos */
+            cursor: pointer;
+        }
+        h1 {
+            font-size: 8rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: #333;
+            pointer-events: none; /* Hace que el clic pase a través del texto al fondo */
+        }
+        /* Estilos para los popups random */
+        .popup-random {
+            position: absolute;
+            padding: 15px 25px;
+            background: white;
+            border: 3px solid #000;
+            box-shadow: 5px 5px 0px #000;
+            font-weight: bold;
+            font-size: 1.2rem;
+            z-index: 100;
+            pointer-events: none;
+            animation: aparecer 0.1s ease-out;
+        }
+        @keyframes aparecer {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="respuesta">...</h1>
+
+    <script>
+        // Lógica de la Navidad
+        const hoy = new Date();
+        const dia = hoy.getDate();
+        const mes = hoy.getMonth(); 
+        const contenedorRespuesta = document.getElementById('respuesta');
+
+        if (dia === 25 && mes === 11) {
+            contenedorRespuesta.innerText = "SÍ";
+            contenedorRespuesta.style.color = "#27ae60";
+        } else {
+            contenedorRespuesta.innerText = "NO";
+            contenedorRespuesta.style.color = "#c0392b";
+        }
+
+        // --- SISTEMA DE POPUPS SUPER RANDOM ---
+
+        // Lista de cosas absurdas que pueden salir
+        const frasesRandom = [
+            "🍦 Un pingüino acaba de comprar un helado.",
+            "🚨 ALERTA: Has hecho clic en una zona altamente interactiva.",
+            "🥑 El aguacate es una fruta. Piénsalo.",
+            "🦖 Un tiranosaurio Rex no podía aplaudir.",
+            "👾 Error 404: Espíritu navideño no encontrado.",
+            "🍀 Has ganado 0 euros. ¡Felicidades!",
+            "🍍 La piña en la pizza debería ser ilegal. O no.",
+            "🛸 Abducción alienígena programada para el próximo martes.",
+            "🧅 ¿Por qué lloras? Solo soy un popup.",
+            "🦥 Modo perezoso activado. No te muevas.",
+            "🐓 ¡COCOROCÓ!",
+            "💾 Inserta el Disquete 2 para continuar.",
+            "🗿 El gran jefe Moai te vigila.",
+            "🧦 Acabas de perder un calcetín en la lavadora virtual.",
+            "🧘 Respira hondo... y sigue haciendo clics."
+        ];
+
+        // Lista de colores de fondo random para los popups
+        const coloresRandom = ["#ffeb3b", "#ff5722", "#e91e63", "#9c27b0", "#00bcd4", "#4caf50", "#ff9800"];
+
+        function crearPopup(x, y) {
+            // Crear el elemento del popup
+            const popup = document.createElement('div');
+            popup.className = 'popup-random';
+            
+            // Elegir frase y color aleatorio
+            popup.innerText = frasesRandom[Math.floor(Math.random() * frasesRandom.length)];
+            popup.style.backgroundColor = coloresRandom[Math.floor(Math.random() * coloresRandom.length)];
+
+            // Si no nos dan coordenadas (por ejemplo, si usan el teclado), las inventamos
+            const posX = x || Math.random() * (window.innerWidth - 250);
+            const posY = y || Math.random() * (window.innerHeight - 100);
+
+            // Posicionar el popup
+            popup.style.left = `${posX}px`;
+            popup.style.top = `${posY}px`;
+
+            // Añadirlo a la pantalla
+            document.body.appendChild(popup);
+
+            // Hacer que desaparezca solo después de 1.5 segundos
+            setTimeout(() => {
+                popup.style.transition = "opacity 0.3s ease";
+                popup.style.opacity = "0";
+                setTimeout(() => popup.remove(), 300);
+            }, 1500);
+        }
+
+        // Evento 1: Cada vez que hacen CLIC (sale justo donde está el ratón)
+        window.addEventListener('click', (e) => {
+            crearPopup(e.clientX, e.clientY);
+        });
+
+        // Evento 2: Cada vez que pulsan una TECLA (sale en cualquier lado)
+        window.addEventListener('keydown', () => {
+            crearPopup();
+        });
+    </script>
+
+</body>
+</html>
